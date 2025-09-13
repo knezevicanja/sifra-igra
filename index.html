@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Igra pogodite šifru</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+    }
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 1rem 0;
+      border: 1px solid #ccc;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+    }
+    button {
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 0.5rem;
+      background: #4CAF50;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .message {
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="parent-screen">
+    <h2>Roditelji: unesite šifru</h2>
+    <input type="password" id="setPassword" placeholder="Unesite šifru">
+    <button onclick="startGame()">Započni igru</button>
+  </div>
+
+  <div class="container" id="child-screen" style="display:none;">
+    <h2>Deca: pogodite šifru</h2>
+    <input type="text" id="guessPassword" placeholder="Pogodi šifru">
+    <button onclick="checkGuess()">Proveri</button>
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    let secretPassword = "";
+
+    function startGame() {
+      const input = document.getElementById("setPassword").value;
+      if (input.trim() === "") {
+        alert("Unesite šifru!");
+        return;
+      }
+      secretPassword = input;
+      document.getElementById("parent-screen").style.display = "none";
+      document.getElementById("child-screen").style.display = "block";
+    }
+
+    function checkGuess() {
+      const guess = document.getElementById("guessPassword").value;
+      const message = document.getElementById("message");
+
+      if (guess === secretPassword) {
+        message.style.color = "green";
+        message.textContent = "Čestitamo!";
+      } else {
+        message.style.color = "red";
+        message.textContent = "Pokušajte ponovo!";
+      }
+    }
+  </script>
+</body>
+</html>
